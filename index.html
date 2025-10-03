@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StaffHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="icon" type="image/png" href="./images/empoyeelogo78ad08bf7bc4f47cadb52.jpg">
+  
+    <style>
+ 
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #f0f4f8; 
+    color: #1f2937; 
+  }
+
+  #default-sidebar {
+    background: #1e293b; 
+    color: #f8fafc; 
+  }
+  #default-sidebar a {
+    color: black;
+  }
+  #default-sidebar a:hover {
+    background: #e7f0f8; 
+    color: black;
+  }
+  #default-sidebar h1 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #38bdf8; 
+  }
+
+ 
+
+  
+  input[type="text"] {
+    padding: 10px;
+    margin: 5px 10px 15px 0;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1; 
+    width: 200px;
+  }
+
+  
+  button {
+    padding: 10px 20px;
+    margin: 10px 0;
+    background: #0ea5e9; 
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: #0284c7; 
+  }
+  
+section {
+    margin-left: 320px; 
+    padding: 20px;
+    background: #ffffff;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: calc(100% - 340px); 
+    overflow-x: auto; 
+}
+
+
+table {
+    width: 100%; 
+    max-width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    text-align: left;
+    word-break: break-word;
+    white-space: normal; 
+}
+
+
+  th {
+    background: #0ea5e9;
+    color: white;
+  }
+
+  tr:nth-child(even) {
+    background: #e0f2fe; 
+  }
+
+  
+  #isearch div {
+   
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #dbeafe;
+    
+  }
+
+
+    #adde,
+    #searche,
+    #deleted,
+    #displayed{
+      margin-left: 300px;
+      height: 540px;
+    }
+    #adde,#searche{
+      display: flex;
+      gap: 20px;
+
+    }
+    #isearch{
+      width: 300px;
+    }
+    h1{
+      font-size: larger;
+      font-weight: bolder;
+    }
+    span{
+      font-weight: bolder;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <button data-drawer-target="default-sidebar" data-drawer-toggle="default-sidebar" aria-controls="default-sidebar"
+    type="button"
+    class="inline-flex items-center p-2 mt-2 ms-3 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+    <span class="sr-only">Open sidebar</span>
+    <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+      <path clip-rule="evenodd" fill-rule="evenodd"
+        d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z">
+      </path>
+    </svg>
+  </button>
+
+  <aside id="default-sidebar"
+    class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0"
+    aria-label="Sidebar">
+    <div class="h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
+      <ul class="space-y-2 font-medium">
+        <li>
+
+          <h1><span class="ms-3">StaffHub</span></h1>
+
+        </li>
+        <li>
+          <a href="#adde"
+            class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
+          <i class="fa-solid fa-user-plus"></i>
+            <span class="flex-1 ms-3 whitespace-nowrap">Add Employee</span>
+            
+          </a>
+        </li>
+        <li>
+          <a href="#searche"
+            class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span class="flex-1 ms-3 whitespace-nowrap">Search Employee</span>
+          </a>
+        </li>
+        <li>
+          <a href="#deleted"
+            class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
+            <i class="fa-solid fa-user-minus"></i>
+            <span class="flex-1 ms-3 whitespace-nowrap">Remove Employee</span>
+          </a>
+        </li>
+        <li>
+          <a href="#displayed"
+            class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
+            <i class="fa-solid fa-table"></i>
+            <span class="flex-1 ms-3 whitespace-nowrap">Display All employee</span>
+          </a>
+        </li>
+
+
+      </ul>
+    </div>
+  </aside>
+
+
+  <section id="adde">
+    <div>
+      <h1>ADD EMPLOYEE</h1>
+      <br>
+    <input type="text" placeholder="Enter Employee id" id="eid"><br>
+    <input type="text" placeholder="Employee Name" id="ename"><br>
+    <input type="text" placeholder="Designation" id="designation"><br>
+    <input type="text" placeholder="salary" id="salary"><br>
+    <input type="text" placeholder="Phone Number" id="pnumber"><br>
+    <button onclick="add_employee()">ADD</button><br>
+    </div>
+    <div>
+      <img src="./images/abbookdemoanimdribbble_20221108135425.gif" alt="">
+    </div>
+  </section>
+
+  <section id="searche">
+    <div>
+      <img src="./images/SEARCH1dfd6f9377.gif" width="400px"  alt="">
+    </div>
+    <div>
+      <h1>SEARCH EMPLOYEE</h1>
+    <input type="text" placeholder="Enter The Employee Id" id="Eid">
+    <button onclick="search()">Serach</button>
+    <div id="isearch">
+
+  </div>
+    </div>
+  </section>
+
+
+  
+  
+
+
+
+  <section id="deleted">
+    <H1>DELETE EMPLOYEE</H1>
+    <input type="text" placeholder="Enter The Employee Id" id="del">
+    <button onclick="deleteemployee(this)">delete</button>
+  </section>
+
+
+
+  <section id="displayed">
+    <h1>DISPLAY ALL EMPLOYEES</h1>
+    <button onclick="displayAll()">Show All</button>
+    
+    <table border="0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Designation</th>
+          <th>Salary</th>
+          <th>Phone Number</th>
+        </tr>
+      </thead>
+      <tbody id="btable">
+
+      </tbody>
+    </table>
+
+  
+  </section>
+
+
+
+
+
+
+
+
+  <script>
+    function add_employee() {
+      const empid = document.getElementById("eid").value
+      const empname = document.getElementById("ename").value
+      const empdesign = document.getElementById("designation").value
+      const empsal = document.getElementById("salary").value
+      const empph = document.getElementById("pnumber").value
+
+
+      employee = {
+        eid: empid,
+        ename: empname,
+        designation: empdesign,
+        salary: empsal,
+        pnumber: empph
+      }
+      if (localStorage.getItem(employee.eid)) {
+        alert("Employee Details Already Exists")
+      }
+      else {
+        localStorage.setItem(employee.eid, JSON.stringify(employee))
+        alert("Employee Details Added")
+        //              btable.innerHTML +=`<tr>
+        //   <td>${empid}</td>
+        //   <td>${empname}</td>
+        //   <td>${empdesign}</td>
+        //   <td>${empsal}</td>
+        //   <td>${empph}</td>
+        // </tr>`
+        eid.value = ""
+        ename.value = ""
+        designation.value = ""
+        salary.value = ""
+        pnumber.value = ""
+      }
+
+
+
+    }
+
+
+
+    function search() {
+      const key = document.getElementById("Eid").value
+      const data = localStorage.getItem(key)
+      if (data) {
+        const emp = JSON.parse(data)
+        isearch.innerHTML = `
+<div>    <h1>EMPLOYEE DETAILS</h1>
+<ul>
+    <li>ID : ${emp.eid}</li>
+    <li>Name : ${emp.ename}</li>
+    <li>Designation : ${emp.designation}</li>
+    <li>Salary : ${emp.salary}</li>
+    <li>Phone Number : ${emp.pnumber}</li>
+   
+    
+</ul></div>
+    `
+
+
+        Eid.value = ''
+      }
+      else {
+        alert("Employee Not Found")
+      }
+    }
+
+
+    function deleteemployee() {
+      const key = document.getElementById('del').value
+      const dele = localStorage.getItem(key)
+      if (dele) {
+        localStorage.removeItem(key)
+        document.getElementById("isearch").innerHTML = ""
+        alert("Employee Details Deleted")
+        del.value = ''
+
+      }
+      else{
+        alert("Employee Not Found")
+      }
+    }
+
+
+    function displayAll() {
+      const tbody = document.getElementById("btable")
+      tbody.innerHTML = "" // clear previous rows
+
+      if (localStorage.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='5'>No employees found</td></tr>"
+        return
+      }
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i)
+        const emp = JSON.parse(localStorage.getItem(key))
+
+        tbody.innerHTML += `
+                    <tr>
+                        <td>${emp.eid}</td>
+                        <td>${emp.ename}</td>
+                        <td>${emp.designation}</td>
+                        <td>${emp.salary}</td>
+                        <td>${emp.pnumber}</td>
+                    </tr>
+                `
+      }
+    }
+
+
+  </script>
+</body>
+
+</html>
